@@ -42,7 +42,7 @@ function PostFeed() {
         posts.map(post => (
           <div key={post.id} style={styles.postCard}>
             <div style={styles.header}>
-              <strong>{post.username}</strong>
+              <strong>{post.name}</strong>
               <span style={styles.timestamp}>
                 {new Date(post.created_at).toLocaleString()}
               </span>

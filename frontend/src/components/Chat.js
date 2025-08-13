@@ -36,7 +36,7 @@ function Chat() {
     .then(res => {
       setUsers(res.data);
       const map = {};
-      res.data.forEach(u => map[u.id] = u.username);
+      res.data.forEach(u => map[u.id] = u.name);
       setUserMap(map);
     })
     .catch(() => alert("Failed to load users"));
@@ -56,25 +56,27 @@ function Chat() {
   }, [userId, receiverId, token]);
 
   // Listen for incoming messages and typing
-  useEffect(() => {
-    socket.on("receiveMessage", (data) => {
-      setChat(prev => [...prev, data]);
-    });
+useEffect(() => {
+  if (!Object.keys(userMap).length) return; // Wait until userMap is ready
 
-    socket.on("typing", ({ senderId }) => {
-      setTypingStatus(`${userMap[senderId] || 'Someone'} is typing...`);
-      clearTimeout(typingTimeoutRef.current);
-      typingTimeoutRef.current = setTimeout(() => setTypingStatus(""), 3000);
-    });
+  socket.on("receiveMessage", (data) => {
+    setChat(prev => [...prev, data]);
+  });
 
-    socket.on("stopTyping", () => setTypingStatus(""));
+  socket.on("typing", ({ senderId }) => {
+    setTypingStatus(`${userMap[senderId] || 'Someone'} is typing...`);
+    clearTimeout(typingTimeoutRef.current);
+    typingTimeoutRef.current = setTimeout(() => setTypingStatus(""), 3000);
+  });
 
-    return () => {
-      socket.off("receiveMessage");
-      socket.off("typing");
-      socket.off("stopTyping");
-    };
-  }, [userMap]);
+  socket.on("stopTyping", () => setTypingStatus(""));
+
+  return () => {
+    socket.off("receiveMessage");
+    socket.off("typing");
+    socket.off("stopTyping");
+  };
+}, [userMap]);
 
   // Auto-scroll
   useEffect(() => {
@@ -129,7 +131,7 @@ function Chat() {
             <option value="">Select a user to chat with</option>
             {users.filter(u => u.id !== userId).map(u => (
               <option key={u.id} value={u.id}>
-                {u.username}
+                {u.name}
               </option>
             ))}
           </select>

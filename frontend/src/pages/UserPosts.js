@@ -6,7 +6,7 @@ import axios from 'axios';
 function UserPosts() {
   const { userId } = useParams();
   const [posts, setPosts] = useState([]);
-  const [username, setUsername] = useState('');
+  const [name, setname] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const token = localStorage.getItem('token');
@@ -21,10 +21,10 @@ function UserPosts() {
         });
 
         const postData = res?.data?.posts ?? [];
-        const name = res?.data?.username ?? 'Unknown';
+        const name = res?.data?.name ?? 'Unknown';
 
         setPosts(postData);
-        setUsername(name);
+        setname(name);
       } catch (err) {
         console.error('Error fetching user posts:', err);
         setError("Unable to load user's posts. Please try again later.");
@@ -40,11 +40,11 @@ function UserPosts() {
     <div style={styles.container}>
       <div style={styles.header}>
         <img
-          src={`https://api.dicebear.com/7.x/thumbs/svg?seed=${username || 'user'}`}
+          src={`https://api.dicebear.com/7.x/thumbs/svg?seed=${name || 'user'}`}
           alt="avatar"
           style={styles.avatar}
         />
-        <h2>{username ? `${username}'s Posts` : 'User Posts'}</h2>
+        <h2>{name ? `${name}'s Posts` : 'User Posts'}</h2>
       </div>
 
       {loading ? (

@@ -55,16 +55,16 @@ function Home() {
             <div key={post.id} style={styles.card}>
               <div style={styles.header}>
                 <img
-                  src={`https://api.dicebear.com/7.x/thumbs/svg?seed=${post.username}`}
+                  src={`https://api.dicebear.com/7.x/thumbs/svg?seed=${post.name}`}
                   alt="avatar"
                   style={styles.avatar}
                 />
                 <div>
                   <strong
-                    style={styles.username}
+                    style={styles.name}
                     onClick={() => navigate(`/user/${post.user_id}`)}
                   >
-                    @{post.username}
+                    @{post.name}
                   </strong>
                   <br />
                   <small style={styles.timestamp}>
@@ -137,7 +137,7 @@ const styles = {
     borderRadius: '50%',
     boxShadow: '0 0 0 2px #ddd'
   },
-  username: {
+  name: {
     color: '#1976d2',
     cursor: 'pointer',
     fontSize: '16px',

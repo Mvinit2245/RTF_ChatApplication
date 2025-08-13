@@ -4,7 +4,7 @@ import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 
 function Register() {
-  const [name, setUsername] = useState("");
+  const [name, setname] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
@@ -33,8 +33,8 @@ function Register() {
           <input
             style={styles.input}
             value={name}
-            onChange={(e) => setUsername(e.target.value)}
-            placeholder="Username"
+            onChange={(e) => setname(e.target.value)}
+            placeholder="name"
             required
           />
           <input

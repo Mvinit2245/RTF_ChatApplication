@@ -32,11 +32,11 @@ function UserProfile() {
   return (
     <div style={styles.container}>
       <img
-        src={`https://api.dicebear.com/7.x/thumbs/svg?seed=${user.username}`}
+        src={`https://api.dicebear.com/7.x/thumbs/svg?seed=${user.name}`}
         alt="avatar"
         style={styles.avatar}
       />
-      <h2>{user.username}</h2>
+      <h2>{user.name}</h2>
       <p><strong>Email:</strong> {user.email}</p>
 
       <div style={{ marginTop: 20 }}>

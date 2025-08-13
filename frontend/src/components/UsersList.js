@@ -30,12 +30,12 @@ function UsersList() {
               onClick={() => navigate(`/chat?user=${user.id}`)}
             >
               <img
-                src={`https://api.dicebear.com/7.x/thumbs/svg?seed=${user.username}`}
+                src={`https://api.dicebear.com/7.x/thumbs/svg?seed=${user.name}`}
                 alt="avatar"
                 style={styles.avatar}
               />
               <div style={styles.userInfo}>
-                <span style={styles.username}>{user.username}</span>
+                <span style={styles.name}>{user.name}</span>
                 <span style={styles.lastMessage}>Click to start chat</span>
               </div>
             </div>
@@ -92,7 +92,7 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
   },
-  username: {
+  name: {
     fontWeight: '600',
     color: '#111827',
     fontSize: '15px',

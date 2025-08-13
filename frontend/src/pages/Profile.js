@@ -61,11 +61,11 @@ function Profile() {
       <div style={styles.container}>
         <div style={styles.card}>
           <img
-            src={`https://api.dicebear.com/7.x/thumbs/svg?seed=${user.username}`}
+            src={`https://api.dicebear.com/7.x/thumbs/svg?seed=${user.name}`}
             alt="avatar"
             style={styles.avatar}
           />
-          <h2 style={styles.username}>{user.username}</h2>
+          <h2 style={styles.name}>{user.name}</h2>
           <p style={styles.email}>{user.email}</p>
           <button style={styles.feedButton} onClick={() => navigate('/feed')}>
             ➕ Create New Post
@@ -123,7 +123,7 @@ const styles = {
     borderRadius: '50%',
     marginBottom: 20,
   },
-  username: {
+  name: {
     margin: 0,
     fontSize: '24px',
     fontWeight: '600',
